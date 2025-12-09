@@ -526,6 +526,142 @@
       margin-top: 5px;
     }
 
+    /* Login Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 50, 50, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #006666, #008080);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 24px;
+    }
+
+    .modal-box h3 {
+      font-size: 20px;
+      color: #004d4d;
+      margin-bottom: 12px;
+    }
+
+    .modal-box p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .modal-input-group {
+      margin-bottom: 20px;
+    }
+
+    .modal-input-group label {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    .modal-code-input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 8px;
+      font-family: monospace;
+      transition: border-color 0.3s;
+    }
+
+    .modal-code-input:focus {
+      outline: none;
+      border-color: #008080;
+    }
+
+    .modal-code-input::placeholder {
+      letter-spacing: 4px;
+      color: #ccc;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .modal-btn.primary {
+      background: linear-gradient(135deg, #006666, #008080);
+      color: #fff;
+      border: none;
+    }
+
+    .modal-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0, 100, 100, 0.3);
+    }
+
+    .modal-btn.secondary {
+      background: #f5f5f5;
+      color: #666;
+      border: none;
+    }
+
+    .modal-btn.secondary:hover {
+      background: #eee;
+    }
+
+    .modal-hint {
+      font-size: 11px;
+      color: #999;
+      margin-top: 15px;
+    }
+
+    .modal-box.glitch {
+      animation: glitchEffect 1.5s ease-in-out;
+    }
+
     /* Secret Page */
     .secret-page {
       display: none;
@@ -708,6 +844,24 @@
   </style>
 </head>
 <body>
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-icon">🔒</div>
+      <h3>직원 전용 콘텐츠</h3>
+      <p>이 기사는 PLT 직원만 열람할 수 있습니다.<br>직원 코드를 입력해 주세요.</p>
+      <div class="modal-input-group">
+        <label>4자리 직원 코드</label>
+        <input type="text" class="modal-code-input" id="modalCodeInput" maxlength="4" placeholder="● ● ● ●" oninput="checkModalCode()">
+      </div>
+      <div class="modal-buttons">
+        <button class="modal-btn secondary" onclick="closeModal()">취소</button>
+        <button class="modal-btn primary" onclick="submitCode()">확인</button>
+      </div>
+      <p class="modal-hint">* 직원 코드는 내부 메일을 확인해 주세요</p>
+    </div>
+  </div>
+
   <!-- Main Page -->
   <div class="main-page" id="mainPage">
     <header>
@@ -746,7 +900,7 @@
     </header>
 
     <main>
-      <article class="featured-article">
+      <article class="featured-article" onclick="openModal()">
         <div class="featured-content">
           <span class="category-badge">속보</span>
           <span class="views-badge">👁 892,341</span>
@@ -754,7 +908,7 @@
           <p>에덴 소속 정혜연이 오늘 새벽 강남역 인근에 출현한 B급 오염체를 단독으로 제압했다. 시민 피해는 없었으며...</p>
           <div class="featured-meta">
             <span>3125.06.12</span>
-            <button class="read-more">자세히 보기 →</button>
+            <button class="read-more" onclick="event.stopPropagation(); openModal()">자세히 보기 →</button>
           </div>
         </div>
       </article>
@@ -763,7 +917,7 @@
         <section>
           <h3 class="section-title">최신 뉴스</h3>
           
-          <article class="article-card">
+          <article class="article-card" onclick="openModal()">
             <div class="article-meta">
               <span class="article-category interview">인터뷰</span>
               <span class="article-date">3125.06.11</span>
@@ -772,7 +926,7 @@
             <p>A급 마법소녀 이서연이 PLT와의 단독 인터뷰에서 밝힌 각오. "제 몸이 부서져도 시민들을 지키겠습니다"</p>
           </article>
 
-          <article class="article-card">
+          <article class="article-card" onclick="openModal()">
             <div class="article-meta">
               <span class="article-category warning">경고</span>
               <span class="article-date">3125.06.10</span>
@@ -781,7 +935,7 @@
             <p>에덴 본부는 최근 서울 외곽 지역의 오염체 출현이 평년 대비 23% 증가했다고 발표. 시민들의 주의가 요구된다.</p>
           </article>
 
-          <article class="article-card">
+          <article class="article-card" onclick="openModal()">
             <div class="article-meta">
               <span class="article-category eden">에덴</span>
               <span class="article-date">3125.06.09</span>
@@ -790,7 +944,7 @@
             <p>마법소녀 본부 에덴이 C급 마법소녀 5명을 신규 영입했다고 밝혔다. "더 많은 시민을 보호할 수 있게 되어 기쁘다"</p>
           </article>
 
-          <article class="article-card">
+          <article class="article-card" onclick="openModal()">
             <div class="article-meta">
               <span class="article-category memorial">추모</span>
               <span class="article-date">3125.06.08</span>
@@ -983,6 +1137,51 @@
         }, 1500);
       }
     }
+
+    function openModal() {
+      document.getElementById('loginModal').classList.add('show');
+      document.getElementById('modalCodeInput').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('loginModal').classList.remove('show');
+      document.getElementById('modalCodeInput').value = '';
+      document.getElementById('modalBox').classList.remove('glitch');
+    }
+
+    function checkModalCode() {
+      const input = document.getElementById('modalCodeInput');
+      const code = input.value.toUpperCase();
+      
+      if (code === 'CANI') {
+        document.getElementById('modalBox').classList.add('glitch');
+        
+        setTimeout(() => {
+          closeModal();
+          document.getElementById('mainPage').classList.add('hide');
+          document.getElementById('secretPage').classList.add('show');
+          document.body.style.background = '#0a0a0a';
+        }, 1500);
+      }
+    }
+
+    function submitCode() {
+      checkModalCode();
+    }
+
+    // ESC 키로 모달 닫기
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // 모달 배경 클릭시 닫기
+    document.getElementById('loginModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
 
     function disconnect() {
       document.getElementById('mainPage').classList.remove('hide');
