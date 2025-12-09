@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLT PURELIGHT - 마법소녀 전문 미디어</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #f8fffe 0%, #e8f6f6 100%);
+      min-height: 100vh;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 180, 180, 0.4)); }
+      50% { filter: drop-shadow(0 0 16px rgba(0, 180, 180, 0.7)); }
+    }
+
+    @keyframes glitchEffect {
+      0% { transform: translate(0); filter: hue-rotate(0deg); }
+      10% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+      20% { transform: translate(5px, -5px); filter: hue-rotate(180deg); }
+      30% { transform: translate(-5px, -5px); filter: hue-rotate(270deg); }
+      40% { transform: translate(5px, 5px); filter: hue-rotate(360deg); }
+      50%, 100% { transform: translate(0); filter: hue-rotate(0deg); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 0.4; }
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100vh); }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #006666 0%, #008080 50%, #00a0a0 100%);
+      box-shadow: 0 4px 20px rgba(0, 100, 100, 0.3);
+    }
+
+    .header-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .logo-icon {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .logo-icon span {
+      font-size: 28px;
+      font-weight: 900;
+      color: #006666;
+      font-family: Arial Black, sans-serif;
+    }
+
+    .logo-text h1 {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo-text p {
+      font-size: 10px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav span {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    nav span:first-child {
+      border-bottom-color: #fff;
+    }
+
+    nav span:hover {
+      border-bottom-color: #fff;
+    }
+
+    .login-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .login-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Code Input */
+    .code-input-container {
+      background: rgba(0,0,0,0.2);
+      padding: 15px 30px;
+      display: none;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .code-input-container.show {
+      display: block;
+    }
+
+    .code-input-container.glitch {
+      animation: glitchEffect 1.5s ease-in-out;
+    }
+
+    .code-input-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .code-input-inner span {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+
+    .code-input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 16px;
+      width: 80px;
+      text-align: center;
+      letter-spacing: 5px;
+      font-family: monospace;
+    }
+
+    .code-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Ticker */
+    .ticker {
+      background: #004d4d;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+
+    .ticker-content {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      white-space: nowrap;
+      animation: scroll 20s linear infinite;
+    }
+
+    .live-badge {
+      background: #ff6b6b;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ticker-text {
+      color: #fff;
+      font-size: 13px;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 30px;
+    }
+
+    /* Featured Article */
+    .featured-article {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 100, 100, 0.1);
+      margin-bottom: 40px;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    .featured-content {
+      background: linear-gradient(135deg, #e0f7f7 0%, #b8ebe8 100%);
+      padding: 60px 50px;
+      position: relative;
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #ff6b6b;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .views-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(0,100,100,0.1);
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 11px;
+      color: #006666;
+    }
+
+    .featured-content h2 {
+      font-size: 32px;
+      font-weight: 700;
+      color: #004d4d;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .featured-content p {
+      font-size: 16px;
+      color: #337777;
+      line-height: 1.8;
+    }
+
+    .featured-meta {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .featured-meta span {
+      color: #008080;
+      font-size: 13px;
+    }
+
+    .read-more {
+      background: #008080;
+      color: #fff;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    /* Article List */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #004d4d;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #008080;
+    }
+
+    .article-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 100, 100, 0.08);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 100, 100, 0.15);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .article-category {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .article-category.interview { background: #e0f7f7; color: #006666; }
+    .article-category.warning { background: #fff3e0; color: #e65100; }
+    .article-category.eden { background: #e0f7f7; color: #006666; }
+    .article-category.memorial { background: #f3e5f5; color: #7b1fa2; }
+
+    .article-date {
+      color: #999;
+      font-size: 12px;
+    }
+
+    .article-card h4 {
+      font-size: 17px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .article-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Sidebar */
+    .ranking-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 100, 100, 0.08);
+      margin-bottom: 25px;
+    }
+
+    .ranking-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #004d4d;
+      margin-bottom: 20px;
+    }
+
+    .ranking-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .ranking-item:last-child {
+      border-bottom: none;
+    }
+
+    .rank-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+
+    .rank-badge.s { background: linear-gradient(135deg, #FFD700, #FFD70088); }
+    .rank-badge.a { background: linear-gradient(135deg, #00CED1, #00CED188); }
+
+    .rank-name {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .rank-status {
+      font-size: 11px;
+      color: #4CAF50;
+      background: #E8F5E9;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    /* Eden Banner */
+    .eden-banner {
+      background: linear-gradient(135deg, #b8860b 0%, #daa520 50%, #ffd700 100%);
+      border-radius: 15px;
+      padding: 30px 25px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+    }
+
+    .eden-banner .crown {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .eden-banner h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .eden-banner p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.9);
+      font-style: italic;
+    }
+
+    /* Warning Banner */
+    .warning-banner {
+      background: #fff;
+      border: 2px solid #ff9800;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+
+    .warning-banner h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e65100;
+      margin-bottom: 10px;
+    }
+
+    .warning-banner p {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: #004d4d;
+      padding: 40px 30px;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left h4 {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-left p {
+      color: rgba(255,255,255,0.6);
+      font-size: 12px;
+    }
+
+    .footer-right {
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .footer-right p {
+      margin-top: 5px;
+    }
+
+    /* Secret Page */
+    .secret-page {
+      display: none;
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #3a3a3a;
+      font-family: 'Courier New', monospace;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .secret-page.show {
+      display: block;
+    }
+
+    .main-page {
+      display: block;
+    }
+
+    .main-page.hide {
+      display: none;
+    }
+
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255,0,0,0.3);
+      animation: scanline 3s linear infinite;
+      pointer-events: none;
+    }
+
+    .secret-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .secret-header {
+      border-bottom: 1px solid #222;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+    }
+
+    .secret-header h1 {
+      font-size: 14px;
+      letter-spacing: 8px;
+      color: #444;
+      animation: flicker 4s infinite;
+    }
+
+    .secret-header p {
+      font-size: 10px;
+      color: #333;
+      margin-top: 8px;
+    }
+
+    .secret-box {
+      background: #0d0d0d;
+      border: 1px solid #1a1a1a;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .secret-box.danger {
+      border-color: #300;
+    }
+
+    .secret-box h2 {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 20px;
+      letter-spacing: 4px;
+    }
+
+    .secret-box.danger h2 {
+      color: #633;
+    }
+
+    .secret-box p {
+      font-size: 13px;
+      line-height: 2;
+      color: #4a4a4a;
+    }
+
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 40px;
+      font-size: 11px;
+      color: #4a4a4a;
+      font-family: monospace;
+    }
+
+    .sector-grid span {
+      display: block;
+    }
+
+    .sector-letter {
+      color: #666;
+    }
+
+    .sector-meaning {
+      color: #333;
+      font-size: 9px;
+    }
+
+    .sector-detail {
+      margin-bottom: 25px;
+    }
+
+    .sector-detail h3 {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .sector-detail p {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .secret-footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #333;
+      font-size: 10px;
+    }
+
+    .disconnect-btn {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid #333;
+      color: #444;
+      padding: 10px 30px;
+      cursor: pointer;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .disconnect-btn:hover {
+      border-color: #555;
+      color: #666;
+    }
+
+    .note {
+      color: #633;
+      font-size: 10px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      nav {
+        display: none;
+      }
+      
+      .header-main {
+        padding: 15px 20px;
+      }
+      
+      .featured-content {
+        padding: 40px 25px;
+      }
+      
+      .featured-content h2 {
+        font-size: 24px;
+      }
+
+      .sector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Main Page -->
+  <div class="main-page" id="mainPage">
+    <header>
+      <div class="header-main">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <span>P</span>
+          </div>
+          <div class="logo-text">
+            <h1>PLT</h1>
+            <p>PURELIGHT</p>
+          </div>
+        </div>
+        <nav>
+          <span>뉴스</span>
+          <span>마법소녀</span>
+          <span>오염체 정보</span>
+          <span>에덴</span>
+          <button class="login-btn" onclick="toggleCodeInput()">직원 로그인</button>
+        </nav>
+      </div>
+
+      <div class="code-input-container" id="codeInputContainer">
+        <div class="code-input-inner">
+          <span>직원 코드 입력:</span>
+          <input type="text" class="code-input" id="codeInput" maxlength="4" placeholder="____" oninput="checkCode()">
+        </div>
+      </div>
+
+      <div class="ticker">
+        <div class="ticker-content">
+          <span class="live-badge">LIVE</span>
+          <span class="ticker-text">🔴 강남역 인근 오염체 토벌 완료 — 정혜연 마법소녀 활약 | 에덴 본부 "시민 피해 제로" 발표 | 이서연 마법소녀 인터뷰 공개</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article class="featured-article">
+        <div class="featured-content">
+          <span class="category-badge">속보</span>
+          <span class="views-badge">👁 892,341</span>
+          <h2>S급 마법소녀 정혜연, 강남 오염체 토벌 성공</h2>
+          <p>에덴 소속 정혜연이 오늘 새벽 강남역 인근에 출현한 B급 오염체를 단독으로 제압했다. 시민 피해는 없었으며...</p>
+          <div class="featured-meta">
+            <span>3125.06.12</span>
+            <button class="read-more">자세히 보기 →</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="content-grid">
+        <section>
+          <h3 class="section-title">최신 뉴스</h3>
+          
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category interview">인터뷰</span>
+              <span class="article-date">3125.06.11</span>
+            </div>
+            <h4>"모두를 지키고 싶어요" — 이서연 단독 인터뷰</h4>
+            <p>A급 마법소녀 이서연이 PLT와의 단독 인터뷰에서 밝힌 각오. "제 몸이 부서져도 시민들을 지키겠습니다"</p>
+          </article>
+
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category warning">경고</span>
+              <span class="article-date">3125.06.10</span>
+            </div>
+            <h4>[주의] 서울 외곽 오염체 출현 빈도 증가</h4>
+            <p>에덴 본부는 최근 서울 외곽 지역의 오염체 출현이 평년 대비 23% 증가했다고 발표. 시민들의 주의가 요구된다.</p>
+          </article>
+
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category eden">에덴</span>
+              <span class="article-date">3125.06.09</span>
+            </div>
+            <h4>에덴, 신규 마법소녀 5명 추가 영입 발표</h4>
+            <p>마법소녀 본부 에덴이 C급 마법소녀 5명을 신규 영입했다고 밝혔다. "더 많은 시민을 보호할 수 있게 되어 기쁘다"</p>
+          </article>
+
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="article-category memorial">추모</span>
+              <span class="article-date">3125.06.08</span>
+            </div>
+            <h4>故 박소희 마법소녀 1주기 추모식 개최</h4>
+            <p>지난해 오염체 토벌 중 순직한 박소희 마법소녀의 1주기를 맞아 이터널 아카이브에서 추모식이 진행되었다.</p>
+          </article>
+        </section>
+
+        <aside>
+          <div class="ranking-card">
+            <h3 class="ranking-title">✨ 마법소녀 랭킹</h3>
+            <div class="ranking-item">
+              <div class="rank-badge s">S</div>
+              <span class="rank-name">정혜연</span>
+              <span class="rank-status">활동중</span>
+            </div>
+            <div class="ranking-item">
+              <div class="rank-badge s">S</div>
+              <span class="rank-name">이서연</span>
+              <span class="rank-status">활동중</span>
+            </div>
+            <div class="ranking-item">
+              <div class="rank-badge s">S</div>
+              <span class="rank-name">권채린</span>
+              <span class="rank-status">활동중</span>
+            </div>
+            <div class="ranking-item">
+              <div class="rank-badge a">A</div>
+              <span class="rank-name">하유정</span>
+              <span class="rank-status">활동중</span>
+            </div>
+            <div class="ranking-item">
+              <div class="rank-badge a">A</div>
+              <span class="rank-name">안시우</span>
+              <span class="rank-status">활동중</span>
+            </div>
+          </div>
+
+          <div class="eden-banner">
+            <div class="crown">👑</div>
+            <h3>EDEN</h3>
+            <p>Where Dreams Bloom</p>
+          </div>
+
+          <div class="warning-banner">
+            <h4>⚠️ 오염체 경보</h4>
+            <p>서울 외곽 지역 주민 여러분께서는 야간 외출을 자제해 주시기 바랍니다.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-left">
+          <h4>PLT PURELIGHT</h4>
+          <p>마법소녀 전문 미디어 | 진실을 전합니다</p>
+        </div>
+        <div class="footer-right">
+          <p>© 3125 PURELIGHT. All rights reserved.</p>
+          <p>Powered by EDEN</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Secret Page -->
+  <div class="secret-page" id="secretPage">
+    <div class="scanline"></div>
+    <div class="secret-container">
+      <div class="secret-header">
+        <h1>ETERNAL ARCHIVE</h1>
+        <p>CLASSIFIED // LEVEL 4 ACCESS</p>
+      </div>
+
+      <div class="secret-box">
+        <h2>▸ FACILITY OVERVIEW</h2>
+        <p>
+          대외적 명칭: 마법소녀 추모관<br>
+          실제 기능: [데이터 손상]<br>
+          구역: A-Z (26개 섹터)<br>
+          각 구역 관리자: "재판관"
+        </p>
+      </div>
+
+      <div class="secret-box">
+        <h2>▸ SECTOR INDEX — 폐기 분류 코드</h2>
+        <div class="sector-grid">
+          <span><span class="sector-letter">A</span> — AMOR <span class="sector-meaning">[집착]</span></span>
+          <span><span class="sector-letter">B</span> — BREAKDOWN <span class="sector-meaning">[정신붕괴]</span></span>
+          <span><span class="sector-letter">C</span> — CORRUPTION <span class="sector-meaning">[오염]</span></span>
+          <span><span class="sector-letter">D</span> — DEFECTION <span class="sector-meaning">[탈주]</span></span>
+          <span><span class="sector-letter">E</span> — EXPIRATION <span class="sector-meaning">[수명만료]</span></span>
+          <span><span class="sector-letter">F</span> — FAILURE <span class="sector-meaning">[임무실패]</span></span>
+          <span><span class="sector-letter">G</span> — GRIEF <span class="sector-meaning">[전투불능]</span></span>
+          <span><span class="sector-letter">H</span> — HERESY <span class="sector-meaning">[규율위반]</span></span>
+          <span><span class="sector-letter">I</span> — INSANITY <span class="sector-meaning">[광기]</span></span>
+          <span><span class="sector-letter">J</span> — JUDGMENT <span class="sector-meaning">[심판대상]</span></span>
+          <span><span class="sector-letter">K</span> — KILLING <span class="sector-meaning">[살인]</span></span>
+          <span><span class="sector-letter">L</span> — LEAKAGE <span class="sector-meaning">[정보유출]</span></span>
+          <span><span class="sector-letter">M</span> — MALFUNCTION <span class="sector-meaning">[능력오작동]</span></span>
+          <span><span class="sector-letter">N</span> — NULLIFICATION <span class="sector-meaning">[능력상실]</span></span>
+          <span><span class="sector-letter">O</span> — OVERFLOW <span class="sector-meaning">[폭주]</span></span>
+          <span><span class="sector-letter">P</span> — PERSECUTION <span class="sector-meaning">[가해]</span></span>
+          <span><span class="sector-letter">Q</span> — QUESTIONING <span class="sector-meaning">[불복종]</span></span>
+          <span><span class="sector-letter">R</span> — REBELLION <span class="sector-meaning">[반역]</span></span>
+          <span><span class="sector-letter">S</span> — SUICIDE <span class="sector-meaning">[자살시도]</span></span>
+          <span><span class="sector-letter">T</span> — TRAUMA <span class="sector-meaning">[트라우마]</span></span>
+          <span><span class="sector-letter">U</span> — UNCONTROLLABLE <span class="sector-meaning">[통제불능]</span></span>
+          <span><span class="sector-letter">V</span> — VIOLATION <span class="sector-meaning">[규정위반]</span></span>
+          <span><span class="sector-letter">W</span> — WEAKNESS <span class="sector-meaning">[쇠약]</span></span>
+          <span><span class="sector-letter">X</span> — EXPOSURE <span class="sector-meaning">[신원노출]</span></span>
+          <span><span class="sector-letter">Y</span> — YIELDING <span class="sector-meaning">[항복]</span></span>
+          <span><span class="sector-letter">Z</span> — ZERO <span class="sector-meaning">[존재말소]</span></span>
+        </div>
+      </div>
+
+      <div class="secret-box">
+        <h2>▸ KNOWN SECTORS</h2>
+        
+        <div class="sector-detail">
+          <h3>A구역 [AMOR] — 공개구역</h3>
+          <p>
+            유일하게 대외 공개된 구역. 추모관 형태로 운영.<br>
+            재판관: "아" / 여성 / 22세 추정<br>
+            특이사항: 강한 집착 성향
+          </p>
+        </div>
+
+        <div class="sector-detail">
+          <h3>R구역 [REBELLION] — 제한구역</h3>
+          <p>
+            반역자 관련 기록 보관.<br>
+            재판관: "알" / 여성 / 23세 추정<br>
+            특이사항: 정신 불안정, 환각 증세, 구역 탈출 이력
+          </p>
+        </div>
+
+        <div class="sector-detail">
+          <h3>Z구역 [ZERO] — [접근 금지]</h3>
+          <p>
+            재판소보다 감옥에 가까움.<br>
+            재판관: "제트" / 남성 / 외형 30대 (실제 연령 불명)<br>
+            특이사항: 본인을 "그레이"라 칭함<br>
+            반복 언급 키워드: H.A.B, 넥서스, 한서윤, 헬리오스, 오로라
+          </p>
+        </div>
+      </div>
+
+      <div class="secret-box danger">
+        <h2>▸ PROCESSING PROCEDURE</h2>
+        <p>
+          1. 도착<br>
+          2. 구역 배정<br>
+          3. 시체 재판 (유죄/무죄 판결)<br>
+          4. [편집됨]
+        </p>
+        <p class="note">* 재판의 실질적 의미는 없음. 재판관들에게 "일"이라는 인식을 부여하기 위한 절차.</p>
+      </div>
+
+      <div class="secret-footer">
+        <p>CONNECTION UNSTABLE</p>
+        <button class="disconnect-btn" onclick="disconnect()">DISCONNECT</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleCodeInput() {
+      const container = document.getElementById('codeInputContainer');
+      container.classList.toggle('show');
+      if (container.classList.contains('show')) {
+        document.getElementById('codeInput').focus();
+      }
+    }
+
+    function checkCode() {
+      const input = document.getElementById('codeInput');
+      const code = input.value.toUpperCase();
+      
+      if (code === 'CANI') {
+        const container = document.getElementById('codeInputContainer');
+        container.classList.add('glitch');
+        
+        setTimeout(() => {
+          document.getElementById('mainPage').classList.add('hide');
+          document.getElementById('secretPage').classList.add('show');
+          document.body.style.background = '#0a0a0a';
+        }, 1500);
+      }
+    }
+
+    function disconnect() {
+      document.getElementById('mainPage').classList.remove('hide');
+      document.getElementById('secretPage').classList.remove('show');
+      document.body.style.background = 'linear-gradient(180deg, #f8fffe 0%, #e8f6f6 100%)';
+      document.getElementById('codeInput').value = '';
+      document.getElementById('codeInputContainer').classList.remove('show', 'glitch');
+    }
+  </script>
+</body>
+</html>
